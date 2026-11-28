@@ -189,6 +189,10 @@ footer {
         padding: 1rem;
     }
 
+    h1 {
+        font-size: 1.5rem;
+    }
+
     section {
         padding: 1.25rem;
     }
