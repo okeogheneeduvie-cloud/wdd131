@@ -1,0 +1,236 @@
+@font-face {
+    font-family: 'Montserrat Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
+    size-adjust: 113%;
+    ascent-override: 86%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Open Sans Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
+    size-adjust: 105%;
+    ascent-override: 102%;
+    descent-override: 28%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --primary: #0B3C5D;
+    --secondary: #1D6F8A;
+    --danger: #B91C1C;
+    --safe: #256628;
+    --bg-light: #F4F7F9;
+    --surface: #FFFFFF;
+    --text-dark: #1E293B;
+    --border-subtle: #CBD5E1;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', 'Open Sans Fallback', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
+}
+
+.site-header {
+    background-color: var(--primary);
+    color: var(--surface);
+    padding: 1rem 1.5rem;
+}
+
+.header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    color: var(--surface);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.nav-list a {
+    color: var(--surface);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-list a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+main {
+    max-width: 1040px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.hero-copy,
+.checker-card,
+.zone-card {
+    background-color: var(--surface);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-size: 1.85rem;
+    color: var(--primary);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.hero-copy p {
+    margin-bottom: 1.25rem;
+}
+
+.btn-primary,
+button[type="submit"] {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: var(--surface);
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.1rem;
+    font-family: 'Open Sans', 'Open Sans Fallback', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.checker-card h2 {
+    font-size: 1.25rem;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+}
+
+.checker-card p {
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.input-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input[type="number"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.result-box {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.result-neutral {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    border: 1px solid var(--border-subtle);
+}
+
+.result-safe {
+    background-color: var(--safe);
+    color: var(--surface);
+}
+
+.result-danger {
+    background-color: var(--danger);
+    color: var(--surface);
+}
+
+.zone-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.zone-card {
+    border-top: 4px solid var(--secondary);
+}
+
+.zone-card h2 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.site-footer {
+    max-width: 1040px;
+    margin: 2rem auto 1.5rem;
+    padding: 0 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.site-footer a {
+    color: var(--primary);
+}
+
+@media (max-width: 800px) {
+
+    .hero,
+    .zone-cards {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+}
