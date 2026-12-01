@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Submit a product review including rating, installation date, useful features, and feedback." />
+    <title>Product Review Form</title>
+    <link rel="stylesheet" href="styles/form.css" />
+    <script src="scripts/form.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Product Review</h1>
+    </header>
+
+    <main>
+        <form method="get" action="review.html" class="review-form">
+            <p class="form-note"><span class="required-mark" aria-hidden="true">*</span> Indicates a required field</p>
+
+            <!-- Product Name -->
+            <div class="form-group">
+                <label for="productName">
+                    Product Name <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <select id="productName" name="productName" required>
+                    <option value="" disabled selected>Select a Product ...</option>
+                </select>
+            </div>
+
+            <!-- Overall Rating -->
+            <fieldset class="form-group">
+                <legend>
+                    Overall Rating <span class="required-mark" aria-hidden="true">*</span>
+                </legend>
+                <div class="rating-group">
+                    <div class="rating-option">
+                        <label for="rating1">&star;</label>
+                        <input type="radio" id="rating1" name="rating" value="1" required />
+                    </div>
+                    <div class="rating-option">
+                        <label for="rating2">&star;&star;</label>
+                        <input type="radio" id="rating2" name="rating" value="2" required />
+                    </div>
+                    <div class="rating-option">
+                        <label for="rating3">&star;&star;&star;</label>
+                        <input type="radio" id="rating3" name="rating" value="3" required />
+                    </div>
+                    <div class="rating-option">
+                        <label for="rating4">&star;&star;&star;&star;</label>
+                        <input type="radio" id="rating4" name="rating" value="4" required />
+                    </div>
+                    <div class="rating-option">
+                        <label for="rating5">&star;&star;&star;&star;&star;</label>
+                        <input type="radio" id="rating5" name="rating" value="5" required />
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Date of Installation -->
+            <div class="form-group">
+                <label for="installDate">
+                    Date of Installation <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input type="date" id="installDate" name="installDate" required />
+            </div>
+
+            <!-- Useful Features -->
+            <fieldset class="form-group">
+                <legend>
+                    Which features did you find useful in the product?
+                    <span class="optional-note">(Check all that apply)</span>
+                </legend>
+                <div class="checkbox-group">
+                    <label class="checkbox-item" for="featureDurability">
+                        <input type="checkbox" id="featureDurability" name="features" value="durability" />
+                        Durability
+                    </label>
+                    <label class="checkbox-item" for="featureEase">
+                        <input type="checkbox" id="featureEase" name="features" value="ease-of-use" />
+                        Ease of Use
+                    </label>
+                    <label class="checkbox-item" for="featurePerformance">
+                        <input type="checkbox" id="featurePerformance" name="features" value="performance" />
+                        Performance
+                    </label>
+                    <label class="checkbox-item" for="featureDesign">
+                        <input type="checkbox" id="featureDesign" name="features" value="design" />
+                        Design
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- Written Review -->
+            <div class="form-group">
+                <label for="writtenReview">
+                    Written Review <span class="optional-note">(Optional)</span>
+                </label>
+                <textarea id="writtenReview" name="writtenReview" rows="4"
+                    placeholder="Share your experience with this product..."></textarea>
+            </div>
+
+            <!-- User Name -->
+            <div class="form-group">
+                <label for="userName">
+                    User Name <span class="optional-note">(Optional)</span>
+                </label>
+                <input type="text" id="userName" name="userName" autocomplete="name" />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+                <input type="submit" value="Post Review" class="submit-btn" />
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy;<span id="currentyear"></span> | OKE GIFT EDUVIE | DELTA STATE, NIGERIA.</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
