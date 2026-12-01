@@ -26,23 +26,23 @@ const products = [
     }
 ];
 
-function toTitleCase(str) {
-    return str.replace(/\b\w/g, (char) => char.toUpperCase());
+function toTitleCase(text) {
+    return text.replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
-function populateProductOptions() {
-    const productSelect = document.getElementById("productName");
-    if (!productSelect) return;
+function populateProducts() {
+    const select = document.getElementById("productName");
+    if (!select) return;
 
     products.forEach((product) => {
         const option = document.createElement("option");
         option.value = product.id;
         option.textContent = toTitleCase(product.name);
-        productSelect.appendChild(option);
+        select.appendChild(option);
     });
 }
 
-function setFooterDates() {
+function populateFooterDates() {
     const yearEl = document.getElementById("currentyear");
     const modifiedEl = document.getElementById("lastModified");
 
@@ -55,6 +55,6 @@ function setFooterDates() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    populateProductOptions();
-    setFooterDates();
+    populateProducts();
+    populateFooterDates();
 });

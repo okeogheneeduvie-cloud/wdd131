@@ -1,23 +1,22 @@
-const STORAGE_KEY = "productReviewCount";
+const STORAGE_KEY = "reviewCount";
 
-function updateReviewCounter() {
-    const countElement = document.getElementById("reviewCount");
+function updateCounter() {
+    const countEl = document.getElementById("reviewCount");
     const params = new URLSearchParams(window.location.search);
 
-    let reviewCount = Number(localStorage.getItem(STORAGE_KEY)) || 0;
+    let count = Number(localStorage.getItem(STORAGE_KEY)) || 0;
 
-    // Increment only when arriving via a valid form submission query string
     if (params.has("productName") && params.has("rating") && params.has("installDate")) {
-        reviewCount += 1;
-        localStorage.setItem(STORAGE_KEY, String(reviewCount));
+        count += 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
     }
 
-    if (countElement) {
-        countElement.textContent = reviewCount;
+    if (countEl) {
+        countEl.textContent = count;
     }
 }
 
-function setFooterDates() {
+function populateFooterDates() {
     const yearEl = document.getElementById("currentyear");
     const modifiedEl = document.getElementById("lastModified");
 
@@ -30,6 +29,6 @@ function setFooterDates() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    updateReviewCounter();
-    setFooterDates();
+    updateCounter();
+    populateFooterDates();
 });
