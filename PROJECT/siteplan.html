@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Site plan for SafeChill NG in Ughelli North LGA, Delta State: purpose, target audience, color palette, typography, and mobile/desktop wireframes.">
+        content="SafeChill NG site plan for Ughelli North LGA: purpose, audience, colors, typography, and wireframes for cold chain and food safety.">
     <meta name="author" content="Oke Eduvie">
     <title>Site Plan | SafeChill NG — Ughelli North LGA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,199 +13,31 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
         rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f3f7f9;
-            --surface: #ffffff;
-            --ink: #10242e;
-            --muted: #47606e;
-            --primary: #0d5c75;
-            --border: #d3e0e6;
-            --radius: 10px;
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: "Open Sans", system-ui, sans-serif;
-            color: var(--ink);
-            background-color: var(--bg);
-            line-height: 1.6;
-        }
-
-        h1,
-        h2,
-        h3,
-        .brand {
-            font-family: "Montserrat", system-ui, sans-serif;
-            line-height: 1.25;
-        }
-
-        .site-header,
-        .site-footer {
-            background-color: var(--surface);
-            border-block: 1px solid var(--border);
-        }
-
-        .header-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 1rem 1.25rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .brand {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .nav-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.25rem;
-        }
-
-        .nav-list a {
-            color: var(--ink);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .nav-list a:hover {
-            color: var(--primary);
-        }
-
-        main {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 2rem 1.25rem 3rem;
-            display: grid;
-            gap: 1.75rem;
-        }
-
-        .card {
-            background-color: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.35rem;
-        }
-
-        .card h2 {
-            margin: 0 0 0.6rem;
-            font-size: 1.25rem;
-            color: var(--primary);
-        }
-
-        .swatch-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-top: 0.75rem;
-        }
-
-        .swatch {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.85rem;
-            background-color: var(--bg);
-        }
-
-        .swatch-chip {
-            height: 2.5rem;
-            border-radius: 6px;
-            border: 1px solid rgba(16, 36, 46, 0.15);
-            margin-bottom: 0.5rem;
-        }
-
-        .font-demo-heading {
-            font-family: "Montserrat", system-ui, sans-serif;
-            font-weight: 700;
-            font-size: 1.35rem;
-            margin: 0.25rem 0;
-        }
-
-        .font-demo-body {
-            font-family: "Open Sans", system-ui, sans-serif;
-            margin: 0.25rem 0;
-        }
-
-        .wireframe-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-            margin-top: 0.75rem;
-        }
-
-        .wireframe-box {
-            border: 2px dashed var(--primary);
-            border-radius: 8px;
-            padding: 1rem;
-            background-color: var(--bg);
-        }
-
-        .wireframe-box h3 {
-            margin: 0 0 0.5rem;
-            font-size: 1rem;
-        }
-
-        .wireframe-box ul {
-            margin: 0;
-            padding-left: 1.2rem;
-            display: grid;
-            gap: 0.35rem;
-        }
-
-        .site-footer {
-            text-align: center;
-            padding: 1.25rem;
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        .site-footer a {
-            color: var(--primary);
-        }
-
-        @media (min-width: 48rem) {
-            .wireframe-grid {
-                grid-template-columns: 1fr 1.4fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="styles/siteplan.css">
+    <script src="scripts/temp-checker.js" defer></script>
 </head>
 
 <body>
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">SafeChill NG — Site Plan</a>
-            <nav aria-label="Site Plan Navigation">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+                aria-label="Toggle navigation menu">Menu</button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Site Plan Navigation">
                 <ul class="nav-list">
                     <li><a href="#purpose">Purpose &amp; Scope</a></li>
                     <li><a href="#audience">Target Audience</a></li>
                     <li><a href="#brand-identity">Colors &amp; Typography</a></li>
                     <li><a href="#wireframes">Wireframes</a></li>
-                    <li><a href="index.html">Live project</a></li>
+                    <li><a href="index.html">Live Project</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
-        <section class="card" id="purpose">
+    <main class="plan-main">
+        <section class="plan-section" id="purpose">
             <h1>SafeChill NG — Website Site Plan</h1>
             <p><strong>Site Name:</strong> SafeChill NG (Ughelli North LGA Cold Chain &amp; Food Safety Portal)</p>
             <p><strong>Purpose:</strong> Provide practical temperature compliance checks, Vaccine Vial Monitor (VVM)
@@ -219,7 +51,7 @@
                 and <code>references.html</code> (Unstyled Public Health &amp; Food Safety Citations).</p>
         </section>
 
-        <section class="card" id="audience">
+        <section class="plan-section" id="audience">
             <h2>Target Audience &amp; User Scenarios</h2>
             <ul>
                 <li><strong>Vaccine Cold Chain Officers &amp; PHC Health Workers:</strong> Monitor +2°C to +8°C
@@ -233,41 +65,41 @@
             </ul>
         </section>
 
-        <section class="card" id="brand-identity">
+        <section class="plan-section" id="brand-identity">
             <h2>Color Palette &amp; Typography</h2>
             <p>The visual system pairs clinical trust and cold-chain clarity with high-contrast legibility on mobile
                 screens and field devices.</p>
             <div class="swatch-grid">
-                <div class="swatch">
-                    <div class="swatch-chip" style="background-color: #0d5c75;"></div>
+                <div class="swatch-box">
+                    <div class="swatch-chip swatch-teal"></div>
                     <strong>Primary Accent — Deep Teal</strong><br>
                     <code>#0d5c75</code> (Buttons, active tabs, headings, brand mark)
                 </div>
-                <div class="swatch">
-                    <div class="swatch-chip" style="background-color: #f3f7f9;"></div>
+                <div class="swatch-box">
+                    <div class="swatch-chip swatch-mist"></div>
                     <strong>Background — Cool Mist</strong><br>
                     <code>#f3f7f9</code> (Page canvas and input surfaces)
                 </div>
-                <div class="swatch">
-                    <div class="swatch-chip" style="background-color: #ffffff;"></div>
+                <div class="swatch-box">
+                    <div class="swatch-chip swatch-white"></div>
                     <strong>Surface — Crisp White</strong><br>
                     <code>#ffffff</code> (Header, footer, cards, panels)
                 </div>
-                <div class="swatch">
-                    <div class="swatch-chip" style="background-color: #10242e;"></div>
+                <div class="swatch-box">
+                    <div class="swatch-chip swatch-slate"></div>
                     <strong>Primary Ink — Dark Slate</strong><br>
                     <code>#10242e</code> (High-contrast body and heading text)
                 </div>
             </div>
 
-            <div style="margin-top: 1.25rem;">
+            <div class="font-preview">
                 <p class="font-demo-heading">Headings &amp; Brand: Montserrat (600, 700)</p>
                 <p class="font-demo-body">Body Copy, Forms &amp; Status Readouts: Open Sans (400, 600) — chosen for
                     clear legibility of numeric temperatures (°C), status alerts, and checklists.</p>
             </div>
         </section>
 
-        <section class="card" id="wireframes">
+        <section class="plan-section" id="wireframes">
             <h2>Responsive Wireframes (Mobile Portrait &amp; Desktop)</h2>
             <p>Layouts follow PARC principles (Proximity, Alignment, Repetition, Contrast) and scale from single-column
                 mobile views to multi-column desktop grids at <code>48rem</code> (768px).</p>
@@ -302,7 +134,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 SafeChill NG — Ughelli North LGA Site Plan | Oke Eduvie | <a
+        <p>&copy; <span id="copyright-year">2026</span> SafeChill NG — Ughelli North LGA Site Plan | Oke Eduvie | <a
                 href="references.html">References</a></p>
     </footer>
 </body>

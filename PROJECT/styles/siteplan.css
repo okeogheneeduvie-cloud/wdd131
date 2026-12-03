@@ -1,0 +1,107 @@
+.plan-main {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.plan-section {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem;
+}
+
+.plan-section h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    margin: 0 0 0.75rem;
+}
+
+.plan-section h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.swatch-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    background-color: var(--bg);
+}
+
+.swatch-chip {
+    height: 2.5rem;
+    border-radius: 6px;
+    border: 1px solid rgba(16, 36, 46, 0.15);
+    margin-bottom: 0.5rem;
+}
+
+.swatch-teal {
+    background-color: #0d5c75;
+}
+
+.swatch-mist {
+    background-color: #f3f7f9;
+}
+
+.swatch-white {
+    background-color: #ffffff;
+}
+
+.swatch-slate {
+    background-color: #10242e;
+}
+
+.font-preview {
+    margin-top: 1.25rem;
+}
+
+.font-demo-heading {
+    font-family: "Montserrat", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin: 0.25rem 0;
+}
+
+.font-demo-body {
+    font-family: "Open Sans", system-ui, sans-serif;
+    margin: 0.25rem 0;
+}
+
+.wireframe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.wireframe-box {
+    border: 2px dashed var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: var(--bg);
+}
+
+.wireframe-box h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+.wireframe-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+}
+
+@media (min-width: 48rem) {
+    .wireframe-grid {
+        grid-template-columns: 1fr 1.4fr;
+    }
+}

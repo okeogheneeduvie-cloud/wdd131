@@ -272,7 +272,7 @@ function renderDirectory(zoneFilter, savedIds) {
             const isSaved = savedIds.includes(item.id);
             const label = isSaved ? `Bookmarked` : `Bookmark Standard`;
             return `
-            <article class="directory-card">
+            <article class="catalog-card">
                 <h3>${item.name}</h3>
                 <p><strong>Target:</strong> ${item.targetRange}</p>
                 <p>${item.guidance}</p>
@@ -347,7 +347,7 @@ function renderVvmDecision(stageNumber, isCompromised) {
 }
 
 function initVvmLookup() {
-    const cards = document.querySelectorAll(".vvm-stage-card");
+    const cards = document.querySelectorAll(".vvm-stage-tile");
     const expiredCheckbox = document.getElementById("vvm-expired-check");
     const outputEl = document.getElementById("vvm-decision-output");
 
@@ -578,14 +578,14 @@ function renderAuditLogs(logs) {
     }
 
     if (logs.length === 0) {
-        listEl.innerHTML = `<article class="zone-card"><p>No excursion or audit entries recorded yet.</p></article>`;
+        listEl.innerHTML = `<article class="zone-tile"><p>No excursion or audit entries recorded yet.</p></article>`;
         return;
     }
 
     listEl.innerHTML = logs
         .map(
             (entry) => `
-            <article class="zone-card">
+            <article class="zone-tile">
                 <h3>${entry.unitName} (${entry.unitTemp}°C)</h3>
                 <p><strong>Stream:</strong> ${entry.auditStream} | <strong>Condition:</strong> ${entry.powerStatus} | <strong>Date:</strong> ${entry.loggedAt}</p>
                 <p>${entry.auditNotes}</p>

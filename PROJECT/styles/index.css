@@ -144,8 +144,8 @@ main {
     margin: 0 0 0.75rem;
 }
 
-.btn-primary,
-.checker-card button[type="submit"],
+.action-btn,
+.checker-panel button[type="submit"],
 .filter-btn,
 .shake-btn,
 .inspection-filter-btn,
@@ -156,8 +156,8 @@ main {
     cursor: pointer;
 }
 
-.btn-primary,
-.checker-card button[type="submit"] {
+.action-btn,
+.checker-panel button[type="submit"] {
     display: inline-block;
     background-color: var(--primary);
     color: #ffffff;
@@ -166,22 +166,23 @@ main {
     text-decoration: none;
 }
 
-.btn-primary:hover,
-.checker-card button[type="submit"]:hover {
+.action-btn:hover,
+.checker-panel button[type="submit"]:hover {
     background-color: var(--primary-dark);
 }
 
-.checker-card,
-.zone-card,
-.directory-card,
-.panel-section {
+.checker-panel,
+.zone-tile,
+.visual-tile,
+.catalog-card,
+.panel-box {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.35rem;
 }
 
-.zone-card img {
+.visual-tile img {
     display: block;
     width: 100%;
     height: auto;
@@ -192,13 +193,13 @@ main {
     margin-bottom: 0.75rem;
 }
 
-.checker-card h2,
+.checker-panel h2,
 .section-head h2 {
     margin: 0 0 0.4rem;
     font-size: 1.2rem;
 }
 
-.checker-card label,
+.checker-panel label,
 .audit-form label {
     display: block;
     font-weight: 600;
@@ -260,9 +261,9 @@ textarea {
     gap: 1.25rem;
 }
 
-.zone-card h2,
-.zone-card h3,
-.directory-card h3 {
+.zone-tile h2,
+.visual-tile h3,
+.catalog-card h3 {
     font-size: 1.1rem;
     margin: 0 0 0.5rem;
 }
@@ -302,7 +303,7 @@ textarea {
     border: 1px solid var(--primary);
 }
 
-.panel-section {
+.panel-box {
     margin-top: 2.25rem;
 }
 
@@ -313,7 +314,7 @@ textarea {
     margin-block: 1.25rem;
 }
 
-.vvm-stage-card {
+.vvm-stage-tile {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -328,7 +329,7 @@ textarea {
     cursor: pointer;
 }
 
-.vvm-stage-card.is-selected {
+.vvm-stage-tile.is-selected {
     border-color: var(--primary);
     background-color: #eaf4f8;
 }
