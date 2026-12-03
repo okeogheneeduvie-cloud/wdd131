@@ -5,19 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="SafeChill NG helps food vendors, caterers, and households maintain safe cold chain temperatures and check perishable food storage status.">
+        content="SafeChill NG supports Ughelli North LGA food scientist and vaccine cold chain officers, PHCs, markets, and food handlers with temperature checks and storage standards.">
     <meta name="author" content="Oke Eduvie">
-    <title>Home | SafeChill NG</title>
+    <title>Home | SafeChill NG — Ughelli North LGA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
-            rel="stylesheet">
-    </noscript>
+        rel="stylesheet">
     <link rel="stylesheet" href="styles/index.css">
     <script src="scripts/temp-checker.js" defer></script>
 </head>
@@ -26,11 +21,13 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">SafeChill NG</a>
-            <nav aria-label="Primary Navigation">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+                aria-label="Toggle navigation menu">Menu</button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
                 <ul class="nav-list">
                     <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="guide.html">Storage Directory</a></li>
-                    <li><a href="audit.html">Self-Audit</a></li>
+                    <li><a href="guide.html">Storage &amp; Cold Chain</a></li>
+                    <li><a href="audit.html">Excursion &amp; Audit Log</a></li>
                     <li><a href="siteplan.html">Site Plan</a></li>
                 </ul>
             </nav>
@@ -40,51 +37,84 @@
     <main>
         <section class="hero">
             <div class="hero-copy">
-                <h1>Keep Perishable Food Safe Across Every Link of the Cold Chain</h1>
-                <p>Practical temperature standards, storage guidance, and emergency cold-storage checks for Nigerian
-                    food vendors, caterers, and households.</p>
-                <a href="guide.html" class="btn-primary">Browse Storage Directory</a>
+                <p class="eyebrow">Ughelli North LGA • Delta State</p>
+                <h1>Cold Chain &amp; Food Safety Assurance Across Every Link</h1>
+                <p>Practical temperature thresholds, VVM and Shake Test triage, ice-pack conditioning, and perishable
+                    food safety standards for Ughelli North Primary Health Care (PHC) cold chain points, outreach teams,
+                    markets, and food processors.</p>
+                <a href="guide.html" class="btn-primary">Open Standards &amp; VVM Guide</a>
             </div>
 
             <div class="checker-card" aria-labelledby="checker-heading">
-                <h2 id="checker-heading">Live Temperature Status Checker</h2>
-                <p>Enter a food or storage reading (°C) to check its cold chain zone.</p>
+                <h2 id="checker-heading">Live Temperature &amp; Excursion Checker</h2>
+                <p>Select a monitoring stream and enter a measured temperature (°C).</p>
                 <form id="temp-checker-form" novalidate>
-                    <label for="temp-input">Temperature (°C)</label>
+                    <label for="stream-select">Monitoring Stream</label>
+                    <select id="stream-select" name="stream">
+                        <option value="vaccine">Vaccine Cold Chain (+2°C to +8°C Target)</option>
+                        <option value="food">Perishable Food Safety (≤ 4°C Chilled / -18°C Frozen)</option>
+                    </select>
+
+                    <label for="temp-input">Measured Temperature (°C)</label>
                     <div class="input-row">
-                        <input type="number" id="temp-input" name="temperature" step="0.1" placeholder="e.g. 4"
+                        <input type="number" id="temp-input" name="temperature" step="0.1" placeholder="e.g. 5.0"
                             required>
                         <button type="submit">Check Status</button>
                     </div>
                 </form>
                 <div id="temp-result" class="result-box result-neutral" role="status" aria-live="polite">
-                    Enter a temperature above to see safety guidance.
+                    Select a stream and enter a temperature to evaluate compliance.
                 </div>
             </div>
         </section>
 
-        <section class="zone-cards" aria-label="Core Cold Chain Zones">
+        <section class="zone-cards" aria-label="Ughelli North Operational Priorities">
             <article class="zone-card">
-                <h2>Safe Refrigeration (≤ 4°C)</h2>
-                <p>Slows bacterial growth in fresh meat, poultry, dairy, and cooked leftovers when kept steady and
-                    unbroken.</p>
+                <h2>PHC &amp; Outreach Vaccines (+2°C to +8°C)</h2>
+                <p>Safeguards immunization potency across Ughelli North facilities and outreach wards (Agbarho, Ewvreni,
+                    Orogun, Ogor) while preventing freeze damage.</p>
             </article>
             <article class="zone-card">
-                <h2>Danger Zone (5°C – 60°C)</h2>
-                <p>Bacteria multiply rapidly in this range. Limit time in the danger zone and reheat thoroughly when
-                    required.</p>
+                <h2>Market &amp; Food Processor Safety</h2>
+                <p>Supports safe handling of fresh fish, meat, chilled produce, and local foods across Ughelli markets
+                    and community processors.</p>
             </article>
             <article class="zone-card">
-                <h2>Outage Readiness</h2>
-                <p>Keep refrigerator and freezer doors closed during power cuts and follow time-temperature safety
-                    limits.
+                <h2>Excursion &amp; Outage Triage</h2>
+                <p>Guides immediate quarantine, VVM stage review, WHO Shake Test checks, and audit logging during power
+                    or transit fluctuations.</p>
+            </article>
+        </section>
+
+        <section class="panel-section" aria-labelledby="visual-standards-heading">
+            <div class="section-head">
+                <p class="eyebrow">Field &amp; Facility Reference</p>
+                <h2 id="visual-standards-heading">Cold Chain &amp; Market Food Visual Checks</h2>
+                <p>Pair calibrated temperature monitoring with clean handling and cold storage across Ughelli North LGA.
                 </p>
-            </article>
+            </div>
+            <div class="visual-grid">
+                <article class="zone-card">
+                    <img src="images/cold-chain-logger.jpg"
+                        alt="Digital cold chain refrigerator and freezer temperature loggers with external probe"
+                        width="600" height="450" loading="lazy">
+                    <h3>Continuous Temperature Monitoring</h3>
+                    <p>Track min/max and excursion alerts across PHC ice-lined refrigerators and cold storage units.</p>
+                </article>
+                <article class="zone-card">
+                    <img src="images/chilled-fish-handling.jpg"
+                        alt="Gloved handler inspecting chilled fish fillets on a cold display bed" width="600"
+                        height="450" loading="lazy">
+                    <h3>Chilled Market Protein Handling</h3>
+                    <p>Keep fish and perishable proteins chilled at ≤ 4°C or frozen at -18°C with hygienic handling.</p>
+                </article>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 SafeChill NG | Oke Eduvie | <a href="references.html">References</a></p>
+        <p>&copy; <span id="copyright-year">2026</span> SafeChill NG — Ughelli North LGA | Oke Eduvie | <a
+                href="references.html">References</a></p>
     </footer>
 </body>
 

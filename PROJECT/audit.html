@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Log Ughelli North LGA cold chain excursions, PHC refrigerator checks, and complete daily PHC and market food safety inspections.">
+    <meta name="author" content="Oke Eduvie">
+    <title>Excursion &amp; Audit Log | SafeChill NG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="scripts/temp-checker.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">SafeChill NG</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+                aria-label="Toggle navigation menu">Menu</button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="guide.html">Storage &amp; Cold Chain</a></li>
+                    <li><a href="audit.html" aria-current="page">Excursion &amp; Audit Log</a></li>
+                    <li><a href="siteplan.html">Site Plan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <p class="eyebrow">Ughelli North LGA Field Records</p>
+            <h1>Cold Chain Excursion &amp; Food Audit Log</h1>
+            <p>Record facility refrigerator checks, outreach carrier readings, excursions, and food hygiene audits in
+                localStorage.</p>
+        </section>
+
+        <section class="audit-layout" aria-label="Excursion Form and Recorded Entries">
+            <form id="audit-form" class="checker-card audit-form" novalidate>
+                <h2>Log an Excursion or Audit Check</h2>
+
+                <label for="audit-stream">Record Type</label>
+                <select id="audit-stream" name="auditStream" required>
+                    <option value="">Select type</option>
+                    <option value="vaccine">Vaccine Cold Chain Excursion / Check</option>
+                    <option value="food">Food Cold Storage / Hygiene Check</option>
+                </select>
+
+                <label for="unit-name">PHC Facility, Market Stall, or Batch ID</label>
+                <input type="text" id="unit-name" name="unitName"
+                    placeholder="e.g. Ophori-Agbarho PHC ILR #1 or Ughelli Market Fish Batch" required minlength="2">
+
+                <label for="unit-temp">Recorded Temperature (°C)</label>
+                <input type="number" id="unit-temp" name="unitTemp" step="0.1" placeholder="e.g. 5.5" required>
+
+                <label for="power-status">Power / Transport Condition</label>
+                <select id="power-status" name="powerStatus" required>
+                    <option value="">Select condition</option>
+                    <option value="normal">Normal / Steady Power</option>
+                    <option value="outage">Power Outage / Backup Active</option>
+                    <option value="transit">Outreach Transit / Carrier</option>
+                </select>
+
+                <label for="audit-notes">Corrective Action &amp; Quarantine Status</label>
+                <textarea id="audit-notes" name="auditNotes" rows="3"
+                    placeholder="e.g. Verified VVM Stage 1, conditioned ice packs for Ewvreni outreach, logged reading"
+                    required minlength="4"></textarea>
+
+                <button type="submit" class="btn-primary">Save Record</button>
+                <p id="audit-feedback" class="result-box result-neutral" role="status" aria-live="polite">
+                    Ready to record an entry.
+                </p>
+            </form>
+
+            <div class="audit-history">
+                <h2>Recorded Logs</h2>
+                <div id="audit-log-list" class="log-stack"></div>
+            </div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="daily-inspection-heading">
+            <div class="section-head">
+                <p class="eyebrow">Ughelli North LGA Routine Verification</p>
+                <h2 id="daily-inspection-heading">Daily PHC Cold Chain &amp; Market Food Safety Checklist</h2>
+                <p>Track daily checks across Ughelli North Primary Health Care (PHC) cold chain units and local market
+                    food stalls. Checked items save automatically in localStorage.</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter daily inspection items">
+                <button type="button" class="inspection-filter-btn is-active" data-inspection-scope="all">All Daily
+                    Checks</button>
+                <button type="button" class="inspection-filter-btn" data-inspection-scope="phc">PHC Cold Chain</button>
+                <button type="button" class="inspection-filter-btn" data-inspection-scope="market">Market Food
+                    Safety</button>
+            </div>
+
+            <div id="daily-inspection-list" class="checklist-stack"></div>
+
+            <div class="checklist-footer">
+                <p id="daily-inspection-status" class="result-box result-neutral" role="status" aria-live="polite"></p>
+                <button type="button" id="reset-daily-inspection-btn" class="save-btn">Reset Daily Checklist</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="copyright-year">2026</span> SafeChill NG — Ughelli North LGA | Oke Eduvie | <a
+                href="references.html">References</a></p>
+    </footer>
+</body>
+
+</html>

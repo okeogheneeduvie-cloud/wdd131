@@ -5,118 +5,305 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Site plan for SafeChill NG, a cold chain integrity and perishable food safety field guide.">
+        content="Site plan for SafeChill NG in Ughelli North LGA, Delta State: purpose, target audience, color palette, typography, and mobile/desktop wireframes.">
     <meta name="author" content="Oke Eduvie">
-    <title>Site Plan | SafeChill NG</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B3C5D'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-size='16' font-weight='700'%3ESC%3C/text%3E%3C/svg%3E">
+    <title>Site Plan | SafeChill NG — Ughelli North LGA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles/styles.css">
+    <style>
+        :root {
+            --bg: #f3f7f9;
+            --surface: #ffffff;
+            --ink: #10242e;
+            --muted: #47606e;
+            --primary: #0d5c75;
+            --border: #d3e0e6;
+            --radius: 10px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Open Sans", system-ui, sans-serif;
+            color: var(--ink);
+            background-color: var(--bg);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand {
+            font-family: "Montserrat", system-ui, sans-serif;
+            line-height: 1.25;
+        }
+
+        .site-header,
+        .site-footer {
+            background-color: var(--surface);
+            border-block: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .nav-list a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-list a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 3rem;
+            display: grid;
+            gap: 1.75rem;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+        }
+
+        .card h2 {
+            margin: 0 0 0.6rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .swatch {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem;
+            background-color: var(--bg);
+        }
+
+        .swatch-chip {
+            height: 2.5rem;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 36, 46, 0.15);
+            margin-bottom: 0.5rem;
+        }
+
+        .font-demo-heading {
+            font-family: "Montserrat", system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            margin: 0.25rem 0;
+        }
+
+        .font-demo-body {
+            font-family: "Open Sans", system-ui, sans-serif;
+            margin: 0.25rem 0;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .wireframe-box {
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: var(--bg);
+        }
+
+        .wireframe-box h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1rem;
+        }
+
+        .wireframe-box ul {
+            margin: 0;
+            padding-left: 1.2rem;
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 1.25rem;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .site-footer a {
+            color: var(--primary);
+        }
+
+        @media (min-width: 48rem) {
+            .wireframe-grid {
+                grid-template-columns: 1fr 1.4fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <h1>Website Site Plan: SafeChill NG</h1>
-        <p>WDD 131 Final Project Proposal &amp; Architectural Blueprint</p>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">SafeChill NG — Site Plan</a>
+            <nav aria-label="Site Plan Navigation">
+                <ul class="nav-list">
+                    <li><a href="#purpose">Purpose &amp; Scope</a></li>
+                    <li><a href="#audience">Target Audience</a></li>
+                    <li><a href="#brand-identity">Colors &amp; Typography</a></li>
+                    <li><a href="#wireframes">Wireframes</a></li>
+                    <li><a href="index.html">Live Project</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section>
-            <h2>1. Site Name &amp; Reason for Selection</h2>
-            <p><strong>Site Name:</strong> SafeChill NG — <em>Cold Chain Integrity &amp; Perishable Food Safety Field
-                    Guide</em></p>
-            <p><strong>Why Selected:</strong> Maintaining unbroken cold storage in warm climates is critical to
-                preventing foodborne illness and reducing post-harvest food waste. This subject translates food science
-                and cold chain temperature standards into a practical, everyday digital reference for food vendors,
-                caterers, and households.</p>
+        <section class="card" id="purpose">
+            <h1>SafeChill NG — Website Site Plan</h1>
+            <p><strong>Site Name:</strong> SafeChill NG (Ughelli North LGA Cold Chain &amp; Food Safety Portal)</p>
+            <p><strong>Purpose:</strong> Provide practical temperature compliance checks, Vaccine Vial Monitor (VVM)
+                Stage 1–4 guidance, WHO Shake Test decision support, ice-pack conditioning steps, perishable food safety
+                rules, and <code>localStorage</code>-backed excursion/audit logging for Primary Health Care (PHC) cold
+                chain operations, outreach sessions, markets, and food handlers across Ughelli North Local Government
+                Area, Delta State.</p>
+            <p><strong>Planned Pages:</strong> <code>index.html</code> (Home &amp; Live Temperature Checker),
+                <code>guide.html</code> (Storage &amp; Cold Chain Directory, VVM Lookup, Shake Test, Ice-Pack
+                Conditioning), <code>audit.html</code> (Excursion &amp; Audit Log + Daily PHC &amp; Market Checklist),
+                and <code>references.html</code> (Unstyled Public Health &amp; Food Safety Citations).</p>
         </section>
 
-        <section>
-            <h2>2. Site Purpose &amp; Content Outline</h2>
-            <p><strong>Purpose:</strong> To provide clear, science-backed temperature guidelines, shelf-life limits, and
-                power-outage emergency procedures for perishable foods across three cohesive pages:</p>
+        <section class="card" id="audience">
+            <h2>Target Audience &amp; User Scenarios</h2>
             <ul>
-                <li><strong>Page 1 — Home (<code>index.html</code>):</strong> Introduces cold chain fundamentals,
-                    explains the Temperature Danger Zone (5°C–60°C), and includes an interactive JavaScript Temperature
-                    Status Checker.</li>
-                <li><strong>Page 2 — Storage Directory (<code>guide.html</code>):</strong> A searchable and
-                    category-filterable directory of perishable items (Meat &amp; Poultry, Dairy, Seafood, Fresh
-                    Produce) rendered dynamically from JavaScript objects, allowing users to bookmark items into a
-                    persistent "My Saved Storage List" via <code>localStorage</code>.</li>
-                <li><strong>Page 3 — Cold Storage Self-Audit (<code>audit.html</code>):</strong> Features power-outage
-                    survival rules (the 2-hour/4-hour rule) and an accessible HTML form where vendors or homeowners can
-                    log fridge/freezer readings and receive instant safety feedback.</li>
-                <li><strong>References Page (<code>references.html</code>):</strong> Linked in the footer to properly
-                    cite all external images and food safety standards (WHO, FAO, NAFDAC).</li>
+                <li><strong>Vaccine Cold Chain Officers &amp; PHC Health Workers:</strong> Monitor +2°C to +8°C
+                    ILR/refrigerator targets, evaluate VVM stages and freeze excursions for outreach wards (such as
+                    Agbarho, Ewvreni, Orogun, and Ogor), condition ice packs, and log excursions.</li>
+                <li><strong>Food Scientist Officers &amp; Environmental/Food Inspectors:</strong> Check chilled (≤ 4°C)
+                    and frozen (-18°C or colder) standards, danger-zone risks (5°C to 60°C), market stall hygiene, and
+                    daily PHC/market inspection items.</li>
+                <li><strong>Market Vendors, Caterers &amp; Households:</strong> Verify safe storage temperatures for
+                    fish, meat, dairy, and prepared foods and manage power-outage hold precautions.</li>
             </ul>
         </section>
 
-        <section>
-            <h2>3. Target Audience &amp; User Scenarios</h2>
-            <p><strong>Target Audience:</strong> Small-scale cold room operators, caterers, restaurant kitchen managers,
-                market vendors, and home cooks in Nigeria seeking reliable temperature and food preservation standards.
-            </p>
-            <ul>
-                <li><strong>Scenario 1:</strong> A caterer checks the exact safe refrigeration temperature and maximum
-                    storage days for raw poultry versus cooked stews before an event.</li>
-                <li><strong>Scenario 2:</strong> A household experiences a 3-hour power outage and uses the self-audit
-                    guide to determine which items in their refrigerator remain safe to consume.</li>
-                <li><strong>Scenario 3:</strong> A food vendor filters the storage directory for dairy and meat products
-                    and saves their daily checklist to <code>localStorage</code> for quick mobile reference.</li>
-            </ul>
-        </section>
+        <section class="card" id="brand-identity">
+            <h2>Color Palette &amp; Typography</h2>
+            <p>The visual system pairs clinical trust and cold-chain clarity with high-contrast legibility on mobile
+                screens and field devices.</p>
+            <div class="swatch-grid">
+                <div class="swatch">
+                    <div class="swatch-chip" style="background-color: #0d5c75;"></div>
+                    <strong>Primary Accent — Deep Teal</strong><br>
+                    <code>#0d5c75</code> (Buttons, active tabs, headings, brand mark)
+                </div>
+                <div class="swatch">
+                    <div class="swatch-chip" style="background-color: #f3f7f9;"></div>
+                    <strong>Background — Cool Mist</strong><br>
+                    <code>#f3f7f9</code> (Page canvas and input surfaces)
+                </div>
+                <div class="swatch">
+                    <div class="swatch-chip" style="background-color: #ffffff;"></div>
+                    <strong>Surface — Crisp White</strong><br>
+                    <code>#ffffff</code> (Header, footer, cards, panels)
+                </div>
+                <div class="swatch">
+                    <div class="swatch-chip" style="background-color: #10242e;"></div>
+                    <strong>Primary Ink — Dark Slate</strong><br>
+                    <code>#10242e</code> (High-contrast body and heading text)
+                </div>
+            </div>
 
-        <section>
-            <h2>4. Color Scheme &amp; Typography</h2>
-            <p><strong>Typography:</strong> <code>Montserrat</code> (Headings) paired with <code>Open Sans</code> (Body
-                copy and temperature tables).</p>
-            <div class="swatches">
-                <div class="swatch swatch-primary">Primary: #0B3C5D<br>(Headers &amp; Nav)</div>
-                <div class="swatch swatch-secondary">Secondary: #1D6F8A<br>(Buttons &amp; Accents)</div>
-                <div class="swatch swatch-safe">Safe Zone: #256628<br>(Verified Cold Status)</div>
-                <div class="swatch swatch-danger">Danger Zone: #B91C1C<br>(Alert Badges)</div>
-                <div class="swatch swatch-light">Background: #F4F7F9<br>(Page Canvas)</div>
+            <div style="margin-top: 1.25rem;">
+                <p class="font-demo-heading">Headings &amp; Brand: Montserrat (600, 700)</p>
+                <p class="font-demo-body">Body Copy, Forms &amp; Status Readouts: Open Sans (400, 600) — chosen for
+                    clear legibility of numeric temperatures (°C), status alerts, and checklists.</p>
             </div>
         </section>
 
-        <section>
-            <h2>5. Custom Wireframes (Desktop &amp; Mobile)</h2>
+        <section class="card" id="wireframes">
+            <h2>Responsive Wireframes (Mobile Portrait &amp; Desktop)</h2>
+            <p>Layouts follow PARC principles (Proximity, Alignment, Repetition, Contrast) and scale from single-column
+                mobile views to multi-column desktop grids at <code>48rem</code> (768px).</p>
             <div class="wireframe-grid">
                 <div class="wireframe-box">
-                    <h3>Desktop View (1024px+)</h3>
-                    <div class="wf-block">Header: Custom SVG Logo + Horizontal Nav</div>
-                    <div class="wf-hero-split">
-                        <div class="wf-subblock">Hero Mission &amp; CTA</div>
-                        <div class="wf-subblock">Live Temp Checker Widget</div>
-                    </div>
-                    <div class="wf-cols">
-                        <div class="wf-block">Cold Zone Card</div>
-                        <div class="wf-block">Danger Zone Card</div>
-                        <div class="wf-block">Outage Rule Card</div>
-                    </div>
-                    <div class="wf-block">Footer + References Link</div>
+                    <h3>Mobile Wireframe (375px – 767px)</h3>
+                    <ul>
+                        <li><strong>Header:</strong> Brand title + collapsible menu toggle + stacked/wrapped links.</li>
+                        <li><strong>Hero &amp; Checker:</strong> Single-column intro copy above temperature stream
+                            selector, numeric input, and status banner.</li>
+                        <li><strong>Cards &amp; Checklists:</strong> 1-column stack (2-column grid for VVM Stage 1–4
+                            buttons) with full-width tap targets.</li>
+                        <li><strong>Footer:</strong> Centered copyright and link to <code>references.html</code>.</li>
+                    </ul>
                 </div>
 
                 <div class="wireframe-box">
-                    <h3>Mobile View (375px)</h3>
-                    <div class="wf-block">Header: Logo + Hamburger Button</div>
-                    <div class="wf-block">Stacked Hero Intro &amp; CTA</div>
-                    <div class="wf-block">Live Temp Checker Widget</div>
-                    <div class="wf-block">Card 1: Cold Zone</div>
-                    <div class="wf-block">Card 2: Danger Zone</div>
-                    <div class="wf-block">Card 3: Outage Rule</div>
-                    <div class="wf-block">Footer + References Link</div>
+                    <h3>Desktop Wireframe (768px and Wider)</h3>
+                    <ul>
+                        <li><strong>Header:</strong> Single horizontal bar with left-aligned brand and right-aligned
+                            navigation links.</li>
+                        <li><strong>Hero &amp; Checker:</strong> Two-column split grid (1.15fr overview copy / 0.85fr
+                            temperature checker card).</li>
+                        <li><strong>Directory &amp; Zones:</strong> 3-column card grid for standards/zones; 4-column row
+                            for VVM Stage 1–4 selector cards.</li>
+                        <li><strong>Audit &amp; Checklists:</strong> 2-column form + log history layout above full-width
+                            daily inspection checklist.</li>
+                    </ul>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 SafeChill NG | Site Plan by Oke Eduvie | WDD 131</p>
+    <footer class="site-footer">
+        <p>&copy; 2026 SafeChill NG — Ughelli North LGA Site Plan | Oke Eduvie | <a
+                href="references.html">References</a></p>
     </footer>
 </body>
 

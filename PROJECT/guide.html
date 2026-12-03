@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ughelli North LGA cold chain standards, VVM Stage 1-4 lookup, WHO Shake Test checker, and vaccine carrier ice-pack conditioning checklist.">
+    <meta name="author" content="Oke Eduvie">
+    <title>Storage &amp; Cold Chain Guide | SafeChill NG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="scripts/temp-checker.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">SafeChill NG</a>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+                aria-label="Toggle navigation menu">Menu</button>
+            <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="guide.html" aria-current="page">Storage &amp; Cold Chain</a></li>
+                    <li><a href="audit.html">Excursion &amp; Audit Log</a></li>
+                    <li><a href="siteplan.html">Site Plan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <p class="eyebrow">Ughelli North LGA Field Standards</p>
+            <h1>Storage &amp; Cold Chain Directory</h1>
+            <p>Filter Ughelli North standards by category and bookmark priority cards for routine facility or market
+                checks.</p>
+            <div class="filter-bar" role="group" aria-label="Filter items by category">
+                <button type="button" class="filter-btn is-active" data-zone="all">All Standards</button>
+                <button type="button" class="filter-btn" data-zone="vaccine">Vaccines &amp; Carriers</button>
+                <button type="button" class="filter-btn" data-zone="food-chill">Chilled &amp; Frozen Foods</button>
+                <button type="button" class="filter-btn" data-zone="excursion">Outage &amp; Excursion</button>
+            </div>
+        </section>
+
+        <section aria-label="Cold Chain and Food Safety Standards">
+            <div id="storage-directory-list" class="directory-grid"></div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="vvm-heading">
+            <div class="section-head">
+                <h2 id="vvm-heading">Vaccine Vial Monitor (VVM) Stage 1–4 Lookup</h2>
+                <p>Select the observed inner-square shade relative to the outer reference ring and verify expiry or
+                    freeze status.</p>
+            </div>
+
+            <div class="vvm-stage-grid" role="group" aria-label="Select VVM Stage">
+                <button type="button" class="vvm-stage-card is-selected" data-stage="1" aria-pressed="true">
+                    <span class="vvm-badge stage-1" aria-hidden="true"><span class="vvm-square"></span></span>
+                    <strong>Stage 1</strong>
+                    <span>Inner square lighter than outer ring</span>
+                </button>
+
+                <button type="button" class="vvm-stage-card" data-stage="2" aria-pressed="false">
+                    <span class="vvm-badge stage-2" aria-hidden="true"><span class="vvm-square"></span></span>
+                    <strong>Stage 2</strong>
+                    <span>Darkened, still lighter than ring</span>
+                </button>
+
+                <button type="button" class="vvm-stage-card" data-stage="3" aria-pressed="false">
+                    <span class="vvm-badge stage-3" aria-hidden="true"><span class="vvm-square"></span></span>
+                    <strong>Stage 3</strong>
+                    <span>Inner square matches outer ring</span>
+                </button>
+
+                <button type="button" class="vvm-stage-card" data-stage="4" aria-pressed="false">
+                    <span class="vvm-badge stage-4" aria-hidden="true"><span class="vvm-square"></span></span>
+                    <strong>Stage 4</strong>
+                    <span>Inner square darker than outer ring</span>
+                </button>
+            </div>
+
+            <div class="vvm-controls">
+                <label class="checkbox-row" for="vvm-expired-check">
+                    <input type="checkbox" id="vvm-expired-check">
+                    <span>Vial is past its printed expiry date (or suspect freeze exposure)</span>
+                </label>
+            </div>
+
+            <div id="vvm-decision-output" class="result-box result-safe" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="shake-test-heading">
+            <div class="section-head">
+                <h2 id="shake-test-heading">WHO Shake Test Decision Checker (Freeze-Sensitive Vaccines)</h2>
+                <p>Use when a logger, freeze indicator, or thermometer shows exposure at or below 0°C for
+                    aluminum-adjuvanted vaccines (e.g., Td, Pentavalent, HepB, PCV).</p>
+            </div>
+
+            <div class="shake-steps">
+                <ol>
+                    <li><strong>Prepare Frozen Control Vial:</strong> Take a vial of the same vaccine type,
+                        manufacturer, and batch number. Freeze it solid overnight at -20°C, then allow it to thaw
+                        completely.</li>
+                    <li><strong>Shake Both Vials Together:</strong> Hold the thawed <strong>CONTROL</strong> vial and
+                        the <strong>SUSPECT</strong> vial together and shake vigorously for 10–15 seconds.</li>
+                    <li><strong>Compare Sedimentation Rate:</strong> Set both vials side-by-side on a flat surface in
+                        good light and compare how quickly sediment settles to the bottom.</li>
+                </ol>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Select Shake Test Observation">
+                <button type="button" class="shake-btn is-active" data-outcome="slower">Suspect settles SLOWER than
+                    Control</button>
+                <button type="button" class="shake-btn" data-outcome="equal-or-faster">Suspect settles AT SAME RATE or
+                    FASTER than Control</button>
+            </div>
+
+            <div id="shake-test-output" class="result-box result-safe" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="conditioning-heading">
+            <div class="section-head">
+                <h2 id="conditioning-heading">Outreach Vaccine Carrier &amp; Ice-Pack Conditioning Checklist</h2>
+                <p>Complete each step before loading freeze-sensitive vaccines for Ughelli North outreach sessions.
+                    Progress saves automatically.</p>
+            </div>
+
+            <div id="conditioning-checklist" class="checklist-stack"></div>
+            <div class="checklist-footer">
+                <p id="conditioning-progress" class="result-box result-neutral" role="status" aria-live="polite"></p>
+                <button type="button" id="reset-conditioning-btn" class="save-btn">Reset Checklist</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="copyright-year">2026</span> SafeChill NG — Ughelli North LGA | Oke Eduvie | <a
+                href="references.html">References</a></p>
+    </footer>
+</body>
+
+</html>
